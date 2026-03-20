@@ -1,0 +1,15 @@
+CREATE OR REPLACE FUNCTION update_inventory_on_order()
+RETURNS TRIGGER AS $$
+BEGIN
+    UPDATE inventory
+    SET reserved_quantity = reserved_quantity + NEW.quantity
+    WHERE product_id = NEW.product_id;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_update_inventory
+AFTER INSERT ON order_items
+FOR EACH ROW
+EXECUTE FUNCTION update_inventory_on_order();

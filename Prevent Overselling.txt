@@ -1,0 +1,2 @@
+ALTER TABLE inventory ADD CONSTRAINT check_stock
+CHECK (quantity_available >= reserved_quantity);

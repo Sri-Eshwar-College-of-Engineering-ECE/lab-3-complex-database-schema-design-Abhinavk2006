@@ -1,0 +1,13 @@
+CREATE TABLE payments (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    order_id UUID NOT NULL,
+    payment_method TEXT CHECK (payment_method IN ('card', 'upi', 'netbanking', 'wallet')),
+    status TEXT CHECK (status IN ('pending', 'completed', 'failed', 'refunded')),
+    amount NUMERIC(12,2) NOT NULL CHECK (amount >= 0),
+    transaction_id TEXT UNIQUE,
+    paid_at TIMESTAMP,
+
+    CONSTRAINT fk_payments_order
+        FOREIGN KEY (order_id) REFERENCES orders(id)
+        ON DELETE CASCADE
+);
